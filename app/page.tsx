@@ -9,7 +9,7 @@ export default function Home() {
             Study gc lol, who let him cook
           </h2>
           <a href="/login" className="self-center h-min">
-            <button className="mt-4 bg-mist-900 hover:bg-slate-950 active:bg-mist-900 transition cursor-pointer text-white font-bold py-2 px-4 rounded">
+            <button className="mt-4 bg-mist-900 hover:bg-mist-950 active:bg-mist-900 transition cursor-pointer text-white font-bold py-2 px-4 rounded">
               Login
             </button>
           </a>

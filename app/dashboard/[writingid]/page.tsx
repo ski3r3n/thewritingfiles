@@ -94,7 +94,7 @@ export default function Writing() {
     <>
       <div className="flex">
         <Sidebar />
-        <div className="overflow-y-auto h-screen p-10">
+        <div className="overflow-y-auto h-screen p-10 w-full">
           <h1 className="text-3xl font-bold mb-4">{writing?.title}</h1>
           <div className="flex gap-4 mb-6">
             <h2 className="text-xl text-gray-400">By: {writing?.author}</h2>

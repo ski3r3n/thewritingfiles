@@ -51,7 +51,7 @@ export default function Login() {
             />
             <button
               type="submit"
-              className="w-full bg-mist-900 hover:bg-slate-950 active:bg-mist-900 transition cursor-pointer text-white font-bold py-2 px-4 rounded"
+              className="w-full bg-mist-900 hover:bg-mist-950 active:bg-mist-900 transition cursor-pointer text-white font-bold py-2 px-4 rounded"
             >
               Login
             </button>

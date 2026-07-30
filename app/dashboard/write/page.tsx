@@ -83,7 +83,9 @@ export default function Write() {
         <Sidebar />
         <div className="flex-1 p-10 overflow-y-auto h-screen">
           <h1 className="text-3xl font-bold mb-4">Write</h1>
-          <p>Go make some peak. I&apos;m waiting.</p>
+          <p className="text-lg text-gray-400">
+            Go make some peak. I&apos;m waiting.
+          </p>
           <form
             className="mt-6"
             onSubmit={async (e) => {
@@ -108,7 +110,7 @@ export default function Write() {
               id="content"
               value={content}
               onChange={(event) => setContent(event.target.value)}
-              className="w-full h-64 p-4 border border-gray-300 rounded focus:outline-none focus:ring focus:ring-blue-200"
+              className="w-full h-64 p-4 border border-gray-300 rounded focus:outline-none focus:ring focus:ring-blue-200 text-lg"
               placeholder="Some absolute peak?"
             />
             <button className="mt-4 bg-mist-800 hover:bg-mist-950 active:bg-mist-800 transition cursor-pointer text-white font-bold py-2 px-4 rounded">

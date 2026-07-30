@@ -71,7 +71,9 @@ export default function Dashboard() {
         <Sidebar />
         <div className="flex-1 p-10 overflow-y-auto h-screen">
           <h1 className="text-3xl font-bold mb-4">Dashboard</h1>
-          <p>See your own and your friends&apos; writings here!</p>
+          <p className="text-lg text-gray-400">
+            See your own and your friends&apos; writings here!
+          </p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
             {writings.map((writing) => (
               <Card
