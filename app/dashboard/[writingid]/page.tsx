@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import ReactMarkdown from "react-markdown";
 import remarkBreaks from "remark-breaks";
+import { preserveWhitespace } from "@/lib/markdown";
 import Comments from "@/components/comments";
 
 const supabase = createClient();
@@ -106,7 +107,7 @@ export default function Writing() {
           {writing && (
             <div className="max-w-none text-lg w-full">
               <ReactMarkdown remarkPlugins={[remarkBreaks]}>
-                {writing.data}
+                {preserveWhitespace(writing.data)}
               </ReactMarkdown>
             </div>
           )}

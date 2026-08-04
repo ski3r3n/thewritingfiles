@@ -4,6 +4,7 @@ import Sidebar from "@/components/sidebar";
 import { createClient } from "@/lib/supabase/client";
 import ReactMarkdown from "react-markdown";
 import remarkBreaks from "remark-breaks";
+import { preserveWhitespace } from "@/lib/markdown";
 
 const supabase = createClient();
 
@@ -118,7 +119,7 @@ export default function Write() {
               />
               <div className="w-full p-4 border border-gray-300 rounded focus:outline-none focus:ring focus:ring-blue-200 text-lg h-full flex-1 overflow-auto">
                 <ReactMarkdown remarkPlugins={[remarkBreaks]}>
-                  {content}
+                  {preserveWhitespace(content)}
                 </ReactMarkdown>
               </div>
             </div>
