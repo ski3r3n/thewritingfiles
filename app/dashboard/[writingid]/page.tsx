@@ -4,6 +4,7 @@ import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import ReactMarkdown from "react-markdown";
+import remarkBreaks from "remark-breaks";
 import Comments from "@/components/comments";
 
 const supabase = createClient();
@@ -103,8 +104,10 @@ export default function Writing() {
             </h2>
           </div>
           {writing && (
-            <div className="max-w-none text-lg w-full whitespace-pre-wrap">
-              <ReactMarkdown>{writing.data}</ReactMarkdown>
+            <div className="max-w-none text-lg w-full">
+              <ReactMarkdown remarkPlugins={[remarkBreaks]}>
+                {writing.data}
+              </ReactMarkdown>
             </div>
           )}
           <div>

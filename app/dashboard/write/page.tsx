@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Sidebar from "@/components/sidebar";
 import { createClient } from "@/lib/supabase/client";
 import ReactMarkdown from "react-markdown";
+import remarkBreaks from "remark-breaks";
 
 const supabase = createClient();
 
@@ -115,8 +116,10 @@ export default function Write() {
                 className="w-full h-max min-h-64 p-4 border border-gray-300 rounded focus:outline-none focus:ring focus:ring-blue-200 text-lg resize-none field-sizing-content break-normal"
                 placeholder="Some absolute peak?"
               />
-              <div className="prose prose-invert w-full p-4 border border-gray-300 rounded focus:outline-none focus:ring focus:ring-blue-200 text-lg h-full flex-1 whitespace-pre-wrap overflow-auto">
-                <ReactMarkdown>{content}</ReactMarkdown>
+              <div className="w-full p-4 border border-gray-300 rounded focus:outline-none focus:ring focus:ring-blue-200 text-lg h-full flex-1 overflow-auto">
+                <ReactMarkdown remarkPlugins={[remarkBreaks]}>
+                  {content}
+                </ReactMarkdown>
               </div>
             </div>
             <button className="mt-4 bg-mist-800 hover:bg-mist-950 active:bg-mist-800 transition cursor-pointer text-white font-bold py-2 px-4 rounded">
