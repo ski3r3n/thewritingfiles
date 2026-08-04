@@ -4,8 +4,6 @@ import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import ReactMarkdown from "react-markdown";
-import remarkBreaks from "remark-breaks";
-import { preserveWhitespace } from "@/lib/markdown";
 import Comments from "@/components/comments";
 
 const supabase = createClient();
