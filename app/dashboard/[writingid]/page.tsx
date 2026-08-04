@@ -103,7 +103,7 @@ export default function Writing() {
             </h2>
           </div>
           {writing && (
-            <div className="prose prose-invert max-w-none text-lg w-full">
+            <div className="max-w-none text-lg w-full whitespace-pre-wrap">
               <ReactMarkdown>{writing.data}</ReactMarkdown>
             </div>
           )}

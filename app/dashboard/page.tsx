@@ -25,7 +25,8 @@ export default function Dashboard() {
       author: string;
     }[]
   >([]);
-
+  const [searched, setSearch] = useState<string>("");
+  const [userId, setUserId] = useState<string | null>(null);
   useEffect(() => {
     let mounted = true;
 
@@ -74,16 +75,41 @@ export default function Dashboard() {
           <p className="text-lg text-gray-400">
             See your own and your friends&apos; writings here!
           </p>
+          <input
+            type="text"
+            placeholder="Search writings..."
+            className="bg-mist-800 text-gray-400 placeholder:text-gray-500 border border-gray-300 rounded focus:outline-none focus:ring focus:ring-blue-200 p-2 mt-4 mr-4"
+            value={searched}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+          <select
+            className="bg-mist-800 text-gray-400 placeholder:text-gray-500 border border-gray-300 rounded focus:outline-none focus:ring focus:ring-blue-200 p-2 mt-4 mr-4"
+            onChange={(e) => setUserId(e.target.value)}
+          >
+            <option value="">All Authors</option>
+            {Array.from(new Set(writings.map((w) => w.author))).map(
+              (author) => (
+                <option key={author} value={author}>
+                  {author}
+                </option>
+              ),
+            )}
+          </select>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
-            {writings.map((writing) => (
-              <Card
-                key={writing.id}
-                title={writing.title}
-                author={writing.author}
-                date={writing.created_at.slice(0, 10)}
-                href={`/dashboard/${writing.id}`}
-              />
-            ))}
+            {writings
+              .filter((writing) =>
+                writing.title.toLowerCase().includes(searched.toLowerCase()),
+              )
+              .filter((writing) => (userId ? writing.author === userId : true))
+              .map((writing) => (
+                <Card
+                  key={writing.id}
+                  title={writing.title}
+                  author={writing.author}
+                  date={writing.created_at.slice(0, 10)}
+                  href={`/dashboard/${writing.id}`}
+                />
+              ))}
           </div>
           <Link
             className=" mt-4 rounded-lg p-4 flex items-center justify-center bg-mist-800"
