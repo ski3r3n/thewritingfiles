@@ -33,17 +33,25 @@ export default function Dashboard() {
 
     async function loadWritings() {
       const data = await fetchWritings();
-      // get user name for each writing
-      for (const writing of data) {
-        const { data: userData, error: userError } = await supabase
+
+      const userIds = Array.from(
+        new Set(data.map((writing) => writing.user_id)),
+      );
+      if (userIds.length > 0) {
+        const { data: usersData, error: usersError } = await supabase
           .from("Users")
-          .select("username")
-          .eq("id", writing.user_id);
-        if (userData && userData.length > 0) {
-          writing.author = userData[0].username;
-        }
-        if (userError) {
-          console.error("Error fetching user data:", userError);
+          .select("id, username")
+          .in("id", userIds);
+        if (usersError) {
+          console.error("Error fetching user data:", usersError);
+        } else if (usersData) {
+          const usernameById = new Map(
+            usersData.map((user) => [user.id, user.username]),
+          );
+          for (const writing of data) {
+            writing.author =
+              usernameById.get(writing.user_id) ?? writing.author;
+          }
         }
       }
 
