@@ -27,3 +27,9 @@ body {
   color: var(--foreground); */
   font-family: "Be Vietnam Pro", Helvetica, sans-serif;
 }
+
+/* not hr */
+.prose * {
+  margin-bottom: 11.25px !important;
+  margin-top: 11.25px !important;
+}
