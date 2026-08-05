@@ -27,6 +27,7 @@ export default function Dashboard() {
   >([]);
   const [searched, setSearch] = useState<string>("");
   const [userId, setUserId] = useState<string | null>(null);
+  const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc");
   useEffect(() => {
     let mounted = true;
 
@@ -95,12 +96,32 @@ export default function Dashboard() {
               ),
             )}
           </select>
+          <select
+            className="bg-mist-800 text-gray-400 placeholder:text-gray-500 border border-gray-300 rounded focus:outline-none focus:ring focus:ring-blue-200 p-2 mt-4"
+            onChange={(e) => setSortOrder(e.target.value as "asc" | "desc")}
+          >
+            <option value="desc">Newest First</option>
+            <option value="asc">Oldest First</option>
+          </select>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
             {writings
               .filter((writing) =>
                 writing.title.toLowerCase().includes(searched.toLowerCase()),
               )
               .filter((writing) => (userId ? writing.author === userId : true))
+              .sort((a, b) => {
+                if (sortOrder === "asc") {
+                  return (
+                    new Date(a.created_at).getTime() -
+                    new Date(b.created_at).getTime()
+                  );
+                } else {
+                  return (
+                    new Date(b.created_at).getTime() -
+                    new Date(a.created_at).getTime()
+                  );
+                }
+              })
               .map((writing) => (
                 <Card
                   key={writing.id}
