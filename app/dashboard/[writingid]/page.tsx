@@ -1,33 +1,33 @@
-'use client';
-import Sidebar from '@/components/sidebar';
-import { useParams } from 'next/navigation';
-import { useEffect, useState } from 'react';
-import { createClient } from '@/lib/supabase/client';
-import ReactMarkdown from 'react-markdown';
-import Comments from '@/components/comments';
+"use client";
+import Sidebar from "@/components/sidebar";
+import { useParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import { createClient } from "@/lib/supabase/client";
+import ReactMarkdown from "react-markdown";
+import Comments from "@/components/comments";
 
 const supabase = createClient();
 
 async function fetchWriting(writingId: string) {
   const { data, error } = await supabase
-    .from('Writing')
-    .select('*')
-    .eq('id', writingId);
+    .from("Writing")
+    .select("*")
+    .eq("id", writingId);
 
   if (error) {
-    console.error('Error fetching writing:', error);
+    console.error("Error fetching writing:", error);
     return null;
   }
 
   return data;
 }
 async function deleteWriting(writingId: string) {
-  const { error } = await supabase.from('Writing').delete().eq('id', writingId);
+  const { error } = await supabase.from("Writing").delete().eq("id", writingId);
   if (error) {
-    alert('Error deleting writing: ' + error.message);
+    alert("Error deleting writing: " + error.message);
   } else {
-    alert('Writing deleted successfully!');
-    window.location.href = '/dashboard'; // Redirect to dashboard on successful deletion
+    alert("Writing deleted successfully!");
+    window.location.href = "/dashboard"; // Redirect to dashboard on successful deletion
   }
 }
 async function editWriting(writingId: string) {
@@ -49,19 +49,19 @@ export default function EditWriting() {
     let mounted = true;
 
     async function loadWriting() {
-      const data = await fetchWriting(writingId?.toString() || '');
+      const data = await fetchWriting(writingId?.toString() || "");
       // get user name for the writing
       if (data && data.length > 0) {
         const writing = data[0];
         const { data: userData, error: userError } = await supabase
-          .from('Users')
-          .select('username')
-          .eq('id', writing.user_id);
+          .from("Users")
+          .select("username")
+          .eq("id", writing.user_id);
         if (userData && userData.length > 0) {
           writing.author = userData[0].username;
         }
         if (userError) {
-          console.error('Error fetching user data:', userError);
+          console.error("Error fetching user data:", userError);
         }
         if (mounted && data) {
           console.log(data);
@@ -95,23 +95,23 @@ export default function EditWriting() {
 
   return (
     <>
-      <div className='flex'>
+      <div className="flex">
         <Sidebar />
-        <div className='overflow-y-auto h-screen p-10 w-full'>
-          <h1 className='text-3xl font-bold mb-4'>{writing?.title}</h1>
-          <div className='flex gap-4 mb-6'>
-            <h2 className='text-xl text-gray-400'>By: {writing?.author}</h2>
-            <h2 className='text-xl text-gray-400'>
+        <div className="overflow-y-auto h-screen p-10 w-full">
+          <h1 className="text-3xl font-bold mb-4">{writing?.title}</h1>
+          <div className="flex gap-4 mb-6">
+            <h2 className="text-xl text-gray-400">By: {writing?.author}</h2>
+            <h2 className="text-xl text-gray-400">
               Date: {writing?.created_at.slice(0, 10)}
             </h2>
             {writing?.edited_at && (
-              <h2 className='text-xl text-gray-400'>
+              <h2 className="text-xl text-gray-400">
                 Edited: {writing?.edited_at.slice(0, 10)}
               </h2>
             )}
           </div>
           {writing && (
-            <div className='prose prose-invert max-w-none text-lg w-full whitespace-pre-wrap flex flex-col'>
+            <div className="prose prose-invert max-w-none text-lg w-full whitespace-pre-wrap flex flex-col">
               <ReactMarkdown>{writing.data}</ReactMarkdown>
             </div>
           )}
@@ -119,21 +119,21 @@ export default function EditWriting() {
             {writing && currentUserId && writing.user_id === currentUserId && (
               <>
                 <button
-                  onClick={() => deleteWriting(writingId?.toString() || '')}
-                  className='mt-4 mr-4 bg-mist-800 hover:bg-mist-950 active:bg-mist-800 transition cursor-pointer text-white font-bold py-2 px-4 rounded'
+                  onClick={() => deleteWriting(writingId?.toString() || "")}
+                  className="mt-4 mr-4 bg-mist-800 hover:bg-mist-950 active:bg-mist-800 transition cursor-pointer text-white font-bold py-2 px-4 rounded"
                 >
                   Delete
                 </button>
                 <button
-                  onClick={() => editWriting(writingId?.toString() || '')}
-                  className='mt-4 mr-4 bg-mist-800 hover:bg-mist-950 active:bg-mist-800 transition cursor-pointer text-white font-bold py-2 px-4 rounded'
+                  onClick={() => editWriting(writingId?.toString() || "")}
+                  className="mt-4 mr-4 bg-mist-800 hover:bg-mist-950 active:bg-mist-800 transition cursor-pointer text-white font-bold py-2 px-4 rounded"
                 >
                   Edit
                 </button>
               </>
             )}
           </div>
-          <Comments writingId={writingId?.toString() || ''} />
+          <Comments writingId={writingId?.toString() || ""} />
         </div>
       </div>
     </>

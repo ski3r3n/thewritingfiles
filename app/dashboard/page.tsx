@@ -1,16 +1,17 @@
-"use client";
-import { useEffect, useState } from "react";
-import Sidebar from "@/components/sidebar";
-import Card from "@/components/card";
-import Link from "next/link";
-import { createClient } from "@/lib/supabase/client";
+'use client';
+import { useEffect, useState } from 'react';
+import Sidebar from '@/components/sidebar';
+import LoadingCard from '@/components/loadingcard';
+import Card from '@/components/card';
+import Link from 'next/link';
+import { createClient } from '@/lib/supabase/client';
 
 const supabase = createClient();
 
 async function fetchWritings() {
-  const { data, error } = await supabase.from("Writing").select("*");
+  const { data, error } = await supabase.from('Writing').select('*');
   if (error) {
-    console.error("Error fetching writings:", error);
+    console.error('Error fetching writings:', error);
     return [];
   }
   return data;
@@ -18,16 +19,17 @@ async function fetchWritings() {
 
 export default function Dashboard() {
   const [writings, setWritings] = useState<
-    {
-      id: string;
-      created_at: string;
-      title: string;
-      author: string;
-    }[]
-  >([]);
-  const [searched, setSearch] = useState<string>("");
+    | {
+        id: string;
+        created_at: string;
+        title: string;
+        author: string;
+      }[]
+    | null
+  >(null);
+  const [searched, setSearch] = useState<string>('');
   const [userId, setUserId] = useState<string | null>(null);
-  const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc");
+  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
   useEffect(() => {
     let mounted = true;
 
@@ -39,11 +41,11 @@ export default function Dashboard() {
       );
       if (userIds.length > 0) {
         const { data: usersData, error: usersError } = await supabase
-          .from("Users")
-          .select("id, username")
-          .in("id", userIds);
+          .from('Users')
+          .select('id, username')
+          .in('id', userIds);
         if (usersError) {
-          console.error("Error fetching user data:", usersError);
+          console.error('Error fetching user data:', usersError);
         } else if (usersData) {
           const usernameById = new Map(
             usersData.map((user) => [user.id, user.username]),
@@ -55,7 +57,7 @@ export default function Dashboard() {
         }
       }
 
-      console.log("Fetched writings:", data);
+      console.log('Fetched writings:', data);
       if (mounted && Array.isArray(data)) {
         setWritings(
           data as {
@@ -96,7 +98,7 @@ export default function Dashboard() {
             onChange={(e) => setUserId(e.target.value)}
           >
             <option value="">All Authors</option>
-            {Array.from(new Set(writings.map((w) => w.author))).map(
+            {Array.from(new Set(writings?.map((w) => w.author))).map(
               (author) => (
                 <option key={author} value={author}>
                   {author}
@@ -106,39 +108,45 @@ export default function Dashboard() {
           </select>
           <select
             className="bg-mist-800 text-gray-400 placeholder:text-gray-500 border border-gray-300 rounded focus:outline-none focus:ring focus:ring-blue-200 p-2 mt-4"
-            onChange={(e) => setSortOrder(e.target.value as "asc" | "desc")}
+            onChange={(e) => setSortOrder(e.target.value as 'asc' | 'desc')}
           >
             <option value="desc">Newest First</option>
             <option value="asc">Oldest First</option>
           </select>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
             {writings
-              .filter((writing) =>
-                writing.title.toLowerCase().includes(searched.toLowerCase()),
-              )
-              .filter((writing) => (userId ? writing.author === userId : true))
-              .sort((a, b) => {
-                if (sortOrder === "asc") {
-                  return (
-                    new Date(a.created_at).getTime() -
-                    new Date(b.created_at).getTime()
-                  );
-                } else {
-                  return (
-                    new Date(b.created_at).getTime() -
-                    new Date(a.created_at).getTime()
-                  );
-                }
-              })
-              .map((writing) => (
-                <Card
-                  key={writing.id}
-                  title={writing.title}
-                  author={writing.author}
-                  date={writing.created_at.slice(0, 10)}
-                  href={`/dashboard/${writing.id}`}
-                />
-              ))}
+              ? writings
+                  .filter((writing) =>
+                    writing.title
+                      .toLowerCase()
+                      .includes(searched.toLowerCase()),
+                  )
+                  .filter((writing) =>
+                    userId ? writing.author === userId : true,
+                  )
+                  .sort((a, b) => {
+                    if (sortOrder === 'asc') {
+                      return (
+                        new Date(a.created_at).getTime() -
+                        new Date(b.created_at).getTime()
+                      );
+                    } else {
+                      return (
+                        new Date(b.created_at).getTime() -
+                        new Date(a.created_at).getTime()
+                      );
+                    }
+                  })
+                  .map((writing) => (
+                    <Card
+                      key={writing.id}
+                      title={writing.title}
+                      author={writing.author}
+                      date={writing.created_at.slice(0, 10)}
+                      href={`/dashboard/${writing.id}`}
+                    />
+                  ))
+              : [...Array(6)].map((_, index) => <LoadingCard key={index} />)}
           </div>
           <Link
             className=" mt-4 rounded-lg p-4 flex items-center justify-center bg-mist-800"
