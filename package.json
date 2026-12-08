@@ -9,6 +9,8 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@milkdown/crepe": "^7.24.0",
+    "@milkdown/react": "^7.24.0",
     "@supabase/ssr": "^0.10.3",
     "@supabase/supabase-js": "^2.105.4",
     "next": "16.2.6",

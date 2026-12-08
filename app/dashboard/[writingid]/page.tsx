@@ -98,11 +98,11 @@ export default function EditWriting() {
       <div className="flex">
         <Sidebar />
         <div className="overflow-y-auto h-screen p-10 w-full">
-          <h1 className="text-3xl font-bold mb-4">{writing?.title}</h1>
+          <h1 className="text-3xl font-bold mb-4">{writing?.title || "..."}</h1>
           <div className="flex gap-4 mb-6">
-            <h2 className="text-xl text-gray-400">By: {writing?.author}</h2>
+            <h2 className="text-xl text-gray-400">By: {writing?.author ||  "..."}</h2>
             <h2 className="text-xl text-gray-400">
-              Date: {writing?.created_at.slice(0, 10)}
+              Date: {writing?.created_at.slice(0, 10) || "..."}
             </h2>
             {writing?.edited_at && (
               <h2 className="text-xl text-gray-400">
@@ -110,9 +110,13 @@ export default function EditWriting() {
               </h2>
             )}
           </div>
-          {writing && (
+          {writing ? (
             <div className="prose prose-invert max-w-none text-lg w-full whitespace-pre-wrap flex flex-col">
               <ReactMarkdown>{writing.data}</ReactMarkdown>
+            </div>
+          ) : (
+            <div className="min-h-64 rounded bg-mist-800 animate-pulse flex items-center justify-center text-gray-400">
+              Loading writing...
             </div>
           )}
           <div>

@@ -2,9 +2,45 @@
 import { useEffect, useState } from "react";
 import Sidebar from "@/components/sidebar";
 import { createClient } from "@/lib/supabase/client";
-import ReactMarkdown from "react-markdown";
 import { useParams } from "next/navigation";
+import { MilkdownProvider } from "@milkdown/react";
+import { Crepe } from "@milkdown/crepe";
+import { Milkdown, useEditor } from "@milkdown/react";
+import "@milkdown/crepe/theme/common/style.css";
+import "@/components/editor-theme.css";
 const supabase = createClient();
+
+const MilkdownEditor = ({
+  defaultValue,
+  onChange,
+}: {
+  defaultValue: string;
+  onChange: (markdown: string) => void;
+}) => {
+  const { loading } = useEditor((root) => {
+    const crepe = new Crepe({
+      root,
+      defaultValue,
+    });
+    crepe.on((listener) => {
+      listener.markdownUpdated((_, markdown) => {
+        onChange(markdown);
+      });
+    });
+    return crepe;
+  }, []);
+
+  return (
+    <div className="relative min-h-38.5">
+      {loading && (
+        <div className="absolute inset-0 z-10 rounded bg-mist-800 animate-pulse flex items-center justify-center">
+          Loading editor...
+        </div>
+      )}
+      <Milkdown />
+    </div>
+  );
+};
 
 async function updateWriting(
   title: string,
@@ -174,21 +210,24 @@ export default function EditWriting() {
             <input
               type="text"
               id="title"
+              key={writing ? "loaded" : "loading"}
               className="text-2xl mb-4 p-4 border border-gray-300 rounded focus:outline-none focus:ring focus:ring-blue-200"
               placeholder="Title"
               defaultValue={writing?.title || ""}
             />
-            <div className="mt-4 max-w-none text-lg w-full grid grid-cols-2 gap-4">
-              <textarea
-                id="content"
-                value={content}
-                onChange={(event) => setContent(event.target.value)}
-                className="w-full h-max min-h-64 p-4 border border-gray-300 rounded focus:outline-none focus:ring focus:ring-blue-200 text-lg resize-none field-sizing-content break-normal"
-                placeholder="Some absolute peak?"
-              />
-              <div className="prose prose-invert w-full p-4 border border-gray-300 rounded focus:outline-none focus:ring focus:ring-blue-200 text-lg h-full flex-1 whitespace-pre-wrap overflow-auto flex flex-col">
-                <ReactMarkdown>{content}</ReactMarkdown>
-              </div>
+            <div className="mt-4 max-w-none text-lg w-full grid grid-cols-1 gap-4">
+              {writing ? (
+                <MilkdownProvider>
+                  <MilkdownEditor
+                    defaultValue={writing.data}
+                    onChange={setContent}
+                  />
+                </MilkdownProvider>
+              ) : (
+                <div className="min-h-64 rounded bg-mist-800 animate-pulse flex items-center justify-center text-gray-400">
+                  Loading writing...
+                </div>
+              )}
             </div>
             <button className="mt-4 bg-mist-800 hover:bg-mist-950 active:bg-mist-800 transition cursor-pointer text-white font-bold py-2 px-4 rounded">
               Save
